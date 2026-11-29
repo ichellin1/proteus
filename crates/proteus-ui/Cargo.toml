@@ -19,7 +19,6 @@ glam = { workspace = true }
 serde = { workspace = true }
 log = { workspace = true }
 thiserror = { workspace = true }
-anyhow = { workspace = true }
 # TransitionChannelId, like proteus-render's TextureId, is a slotmap key.
 slotmap = { workspace = true }
 

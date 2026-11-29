@@ -43,28 +43,23 @@ of features that works with the keyboard. Its planning is
 [archived](./docs/archive/PLANNING-v0.3.0.md), and its [release notes](./CHANGELOG.md) say what
 to change when upgrading.
 
-v0.4.0, text, is next.
+v0.4.0, shipped on 2026-11-28, brought text. parley shapes it, with the font's kerning and
+glyphs placed to a quarter of a pixel, and a glyph cache draws each glyph once. Text wraps at a
+width, aligns, takes a line height and stops at a number of lines, ending in an ellipsis of the
+app's choosing. Apps load fonts, at once or once downloaded, with fallback fonts for characters
+a font lacks, and the built-in Inter is variable and optional. Spans mix weights, styles, sizes,
+colors, families and vertical alignment within one text, a component can sit in a line of text,
+text is measured before it's drawn, and a label can be centered by its letters. Images can be
+given as pixels, the `essays` example is a reading app, and the reference demo's Text panel
+shows each feature. Its planning is [archived](./docs/archive/PLANNING-v0.4.0.md), and its
+[release notes](./CHANGELOG.md) say what to change when upgrading.
+
+v0.5.0, video, is next.
 
 ## Releases
 
 A draft order, from release planning. Each release is planned in detail, with a definition of
 done in PLANNING, when it comes up, and its scope can change then.
-
-### v0.4.0 — Text
-
-- parley as the text engine, chosen by comparing it with `fontdue`'s own layout and
-  cosmic-text, with a glyph cache. It brings shaping and kerning, and fixes glyph advances
-  rounded up to whole pixels. [Design note](./docs/design/text.md)
-- Multi-line text and layout: line breaking at a width, alignment, line height, and a maximum
-  number of lines, ending in an ellipsis of the app's choosing or clipped.
-- Multiple fonts: a font per text, several weights of one family, and falling back to another
-  font for characters the first doesn't have. The embedded font becomes variable Inter, and
-  optional.
-- Inline styles: bold, italic, size, color and font mixed within one text.
-- Measuring text before it's drawn, which the layout system in v0.6.0 needs.
-- Inline boxes: a component within a line of text, flowing with it as it wraps.
-- A text example, and the demo's Text panel showing each new feature.
-- Images given as raw pixels, such as from a browser canvas, rather than as a PNG or JPEG file.
 
 ### v0.5.0 — Video
 
