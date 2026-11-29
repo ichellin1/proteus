@@ -1,5 +1,7 @@
 [workspace]
-resolver = "2"
+# Resolver 3 is resolver 2, plus a lockfile that holds each dependency at its
+# newest version that builds on `rust-version` below, as CI's MSRV job does.
+resolver = "3"
 
 members = [
     "crates/proteus-gpu",
