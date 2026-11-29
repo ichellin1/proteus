@@ -1,7 +1,7 @@
 {
   "name": "proteus-example-essays",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A reading app with wrapped and truncated text, built with the Proteus TypeScript SDK.",
   "type": "module",
   "scripts": {

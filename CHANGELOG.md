@@ -3,6 +3,112 @@
 The changes in each version of Proteus. This file is generated from the commit history; see
 RELEASING.md.
 
+## 0.4.0 (2026-11-29)
+
+### What's new in 0.4
+
+Text, rebuilt on a new engine.
+
+- **Text that wraps:** lines break at a width, align within it, and stop at a number of lines,
+  ending in an ellipsis of the app's choosing or clipped. A line height spaces them.
+- **Shaped text:** the font's kerning is applied and glyphs are placed to a quarter of a pixel,
+  and a glyph cache draws each glyph once.
+- **Fonts:** fonts loaded from their files, at once or once downloaded, any weight a variable
+  font has, italic, and fallback fonts for characters a font lacks. The built-in Inter is
+  variable, and can be left out.
+- **Styles within a text:** spans with their own weight, italic, size, color, family and
+  vertical alignment.
+- **Components in text:** a component in a line of text, which moves with it as it wraps, or in
+  its ellipsis.
+- **Measuring text** before it's drawn, at exactly the size it's drawn at.
+- **Labels centered by their letters:** a text's box can run from its cap height or x-height to
+  its baseline.
+- **Images from pixels,** such as a canvas's `ImageData`, as well as from PNG and JPEG files.
+
+### Upgrading from 0.3
+
+- **Text is shaped:** the font's kerning is applied, and glyphs are placed to a quarter of a
+  pixel rather than each rounded up to a whole one, so text is a few percent narrower, and as
+  wide at every display scale. Layout sized from `baked_text_size`, such as a button fitted to
+  its label, shifts slightly.
+- **A `\n` in a text starts a new line.**
+- **The web host's wasm is larger,** by about 790 KB gzipped, with the text engine in it.
+- **`ResourceConfig` written out in full** no longer compiles in Rust: `glyph_cache_bytes`, the
+  glyph cache's budget, is new. Fill in the rest with `..Default::default()`.
+- **`RasterizedGlyphs` written out in full** no longer compiles in Rust: `missing`, the
+  characters no font had, `components`, where each component a text holds goes, and `box_top`
+  and `box_height`, where the text's box is, are new.
+- **`BakedText` written out in full** no longer compiles in Rust: `text_box`, where the text's
+  box is in its image, is new. `None` is the whole image, as before.
+- **`TextConfig::default_size_px` is removed:** nothing read it, since every text sets its own
+  size.
+- **The built-in font is variable Inter,** in place of a static Inter Bold made from it, at the
+  same optical size. Text that sets no weight is still bold, and looks as it did.
+- **The TypeScript SDK fetches the built-in font as a file,** `fonts/Inter-Variable.ttf` in the
+  package, when `mount` is given no `text.font`: one more request as the app starts. Bundlers
+  such as Vite copy it into the app's output; an app served another way must serve it too, or
+  set `text.font`. The wasm is about 190 KB smaller, gzipped, without it.
+- **`Text` written out in full** no longer compiles in Rust: `spans`, `wrap_width`, `align`,
+  `line_height`, `max_lines`, `overflow`, `family`, `weight`, `italic` and `text_box` are new.
+  Make it with `Text::new` and its `with_` methods, or fill in the rest with
+  `..Text::new(content, size)`.
+- **TypeScript's `TextSpec` is a type with two forms,** one with `content` and one with
+  `spans`, rather than an interface, so an interface that extends it no longer compiles. Its
+  shared settings are `TextOptions`.
+- **`Image`'s `bytes` field is now `source`,** an `ImageSource` that is a file's bytes or, new,
+  RGBA pixels with their size. Code that reads `image.bytes` or writes an `Image` out in full no
+  longer compiles in Rust: match `ImageSource::File(bytes)` instead. `Image::new` and
+  `with_max_side` are unchanged.
+- **TypeScript's `ImageSpec` is a type with two forms,** `{ bytes }` and
+  `{ pixels, width, height }`, rather than an interface, so an interface that extends it no
+  longer compiles.
+- **`proteus-render`'s `FontAtlas` is split in two:** `Typesetter` has the fonts, lays text out
+  and measures it, and `TextRasterizer` draws it and keeps the glyph cache. `rasterize` and
+  `rasterize_text` are on `TextRasterizer`, and take the `Typesetter`. The app's `Fonts`
+  resource holds the typesetter, so `load_font` adds a font at once, rather than the renderer
+  adding it before it next draws. `Fonts::load` replaces `Fonts::loaded`, `take_loaded`
+  replaces `take_pending`, `take_fallbacks_changed` replaces `take_fallbacks`, and
+  `first_warning` is private.
+
+### Features
+
+- **render:** Text shaped by parley and rasterized by swash, kerned and placed to a quarter pixel
+- **text:** Wrapping, alignment, line height, and a maximum number of lines, ending in an ellipsis or clipped
+- **examples:** Essays, a reading app with wrapped and truncated text
+- **Breaking:** **text:** Fonts by family, weight and italic, loaded while the app runs, with variable Inter built in and optional
+- **sdk:** Set_style, to change or remove an interaction style while the app runs
+- **examples:** Essays in Lora, with a text-editor toolbar that loads Crimson Pro when first chosen
+- **text:** Fallback fonts, an ordered list tried for the characters a font lacks
+- **examples:** A fourth essay, in Hindi, drawn by a fallback font
+- **text:** Styles within a text, as spans with their own weight, italic, size, color, family and vertical alignment, in Rust and TypeScript
+- **text:** Measure a text's size before it's drawn, with the fonts moved to the app's Typesetter and the glyph cache kept in the renderer's TextRasterizer, in Rust and TypeScript
+- **text:** Components within a line of text, as spans the text places as its children, in a line or an ellipsis, in Rust and TypeScript
+- **text:** Text box edges, so a label is centered by its cap height or x-height and its baseline rather than its line box, in Rust and TypeScript
+- **image:** Images from RGBA pixels, such as a canvas's ImageData, in Rust and TypeScript, and image bytes read into the wasm in one copy
+
+### Fixes
+
+- **demo:** Center each panel and its heading between the nav buttons and the window's bottom
+
+### Performance
+
+- **render:** A glyph cache that drops the least recently used glyphs, rasterizing 500 labels from 10.20 to 3.56 ms
+
+### Documentation
+
+- **guides:** Snippets show the font and image files they load, and the whole download
+- **contributing:** Rules for comments that read well, and a step to rewrite this release's comments by them
+- **text:** Comments in the font atlas rewritten to read well
+- **text:** This release's comments in the glyph cache, text, fonts and baking rewritten to read well
+- **sdk:** This release's comments in the Rust and TypeScript SDKs rewritten to read well
+- **examples:** The essays example's comments and README rewritten to read well
+- **text:** A Text guide, this release's guide prose rewritten, ARCHITECTURE's text section, stale text fixed, and the release notes' summary
+
+### Build and release
+
+- **bench:** A text mode in the native benchmark, with today's results
+- **demo:** Iterate the tiles rather than their indexes, as Clippy 1.100 asks
+
 ## 0.3.0 (2026-11-09)
 
 ### Upgrading from 0.2

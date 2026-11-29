@@ -50,7 +50,9 @@ function expect(file, what, found, wanted) {
 const cargoPath = join(root, "Cargo.toml");
 let cargo = readFileSync(cargoPath, "utf8");
 const workspaceVersion = /^\[workspace\.package\][^[]*?^version = "([^"]+)"/m;
-const internal = /^(proteus-[a-z-]+) = \{ path = "crates\/[^"]+", version = "([^"]+)" \}$/gm;
+// A crate's line can carry settings after its version, such as
+// `default-features = false`.
+const internal = /^(proteus-[a-z-]+) = \{ path = "crates\/[^"]+", version = "([^"]+)"(?:, [^}]*)? \}$/gm;
 if (command === "set") {
   cargo = cargo.replace(workspaceVersion, (all, old) => all.replace(`"${old}"`, `"${version}"`));
   cargo = cargo.replace(internal, (all, name, old) => all.replace(`version = "${old}"`, `version = "${version}"`));
