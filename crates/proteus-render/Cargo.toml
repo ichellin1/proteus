@@ -19,7 +19,6 @@ half = { workspace = true }
 glam = { workspace = true }
 log = { workspace = true }
 thiserror = { workspace = true }
-anyhow = { workspace = true }
 parley = { workspace = true }
 swash = { workspace = true }
 etagere = { workspace = true }

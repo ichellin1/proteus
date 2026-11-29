@@ -127,4 +127,3 @@ winit = "0.30"
 
 # Error handling
 thiserror = "2"
-anyhow = "1"
